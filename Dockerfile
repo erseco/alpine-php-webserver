@@ -16,7 +16,7 @@ ARG ARCH=
 # 85 is the mainline image. CI also builds 83 and 84 on this same Alpine base
 # (-php83 / -php84 tags) for apps that cannot run PHP 8.5 yet.
 ARG PHP_SUFFIX=85
-FROM ${ARCH}alpine:3.24 AS php-iconv-builder
+FROM ${ARCH}alpine:3.24.4 AS php-iconv-builder
 ARG PHP_SUFFIX
 # Lowest acceptable PHP patch release (set by CI). Changing it also busts the
 # cached apk layers, so a rebuild really pulls the new packages.
@@ -51,7 +51,7 @@ RUN "phpize${PHP_SUFFIX}" \
  && install -D -m755 modules/iconv.so /out/iconv.so
 
 ARG ARCH=
-FROM ${ARCH}alpine:3.24
+FROM ${ARCH}alpine:3.24.4
 ARG PHP_SUFFIX
 ARG PHP_MIN_VERSION=
 
