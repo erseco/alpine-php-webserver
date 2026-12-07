@@ -41,7 +41,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -eux
-          # Do NOT touch latest/3.24 here — only the requested target_tag.
+          # Do NOT touch latest/3.25 here — only the requested target_tag.
           docker buildx imagetools create \
             --tag "docker.io/${REPO}:${DST}" \
             "docker.io/${REPO}:${SRC}"

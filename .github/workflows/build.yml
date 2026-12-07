@@ -21,7 +21,7 @@ jobs:
         # security release before re-tagging: the build then fails until Alpine
         # ships it, and the new value busts the cached apk layers.
         include:
-          # Mainline: unsuffixed tags (:latest, :3.24, :beta, ...).
+          # Mainline: unsuffixed tags (:latest, :3.25, :beta, ...).
           - php: '85'
             version: '8.5'
             suffix: ''
@@ -91,7 +91,7 @@ jobs:
             docker.io/${{ github.repository }}
           # Disable flavor latest=auto: otherwise ANY non-prerelease tag (3.20.11,
           # 3.23.4, …) overwrites :latest. :latest must track the mainline image
-          # only (currently Alpine 3.24.3 / PHP 8.5).
+          # only (currently Alpine 3.25 / PHP 8.5).
           flavor: |
             latest=false
             suffix=${{ matrix.suffix }},onlatest=true
@@ -103,7 +103,7 @@ jobs:
             type=raw,value=${{ steps.floatver.outputs.minor }},enable=${{ github.ref_type == 'tag' && steps.floatver.outputs.minor != '' }}
             # latest only if tag commit is on main history (see Check main ancestry)
             # IMPORTANT: maintenance lines (3.20.x, 3.23.x) must never move :latest.
-            # :latest / :3.24 track Alpine 3.24.3 (mainline PHP 8.5).
+            # :latest / :3.25 track Alpine 3.25 (mainline PHP 8.5).
             type=raw,value=latest,enable=${{ github.ref_type == 'tag' && steps.mainline.outputs.is_main == 'true' }}
             # beta on each push to main (no tag)
             type=raw,value=beta,enable=${{ github.ref_name == 'main' }}
@@ -202,7 +202,7 @@ jobs:
         if: matrix.suffix == '' && (github.ref_name == 'main' || (github.ref_type == 'tag' && steps.mainline.outputs.is_main == 'true'))
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
-          MAINTAINED_MINORS: "3"
+          MAINTAINED_MINORS: "4"
         run: |
           .github/scripts/update-readme.sh
 

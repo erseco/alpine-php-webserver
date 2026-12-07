@@ -6,14 +6,16 @@ Guide for agents maintaining this repo. Keep it short; update it when the proces
 
 | Branch   | Alpine pin in `Dockerfile` | PHP |
 |----------|----------------------------|-----|
-| `main`   | `alpine:3.24` (floating minor — mainline) | 8.5 (`php85`) |
+| `main`   | `alpine:3.25` (floating minor — mainline) | 8.5 (`php85`) |
+| `3.24.x` | exact patch, e.g. `alpine:3.24.4` | 8.5 (`php85`), plus `-php83`/`-php84` variants |
 | `3.23.x` | exact patch, e.g. `alpine:3.23.6` | 8.4 (`php84`) |
 | `3.22.x` | exact patch | 8.4 |
 | `3.21.x` | exact patch | 8.4, EOL: no longer built or listed in the README |
 | `3.20.x` | exact patch | 8.3 (`php83`), EOL: no longer built or listed in the README |
 
 `main` also builds `-php83` and `-php84` variants (same Dockerfile, `PHP_SUFFIX` build arg,
-matrix in `build.yml`), published as `3.24-php83`, `3.24.3-php83`, `3.24-php84`, … Alpine 3.20
+matrix in `build.yml`), published as `3.25-php83`, `3.25.0-php83`, `3.25-php84`, … (`3.24.x` tags keep
+building the same three variants, so `3.24-php83`/`3.24-php84` stay maintained). Alpine 3.20
 (the 3.20.x branch, PHP 8.3) is EOL and gets no PHP fixes, so images that need 8.3 (alpine-moodle
 for Moodle 4.5–5.2) use `-php83`. Images that need 8.4 (Moodle 5.3, Omeka S, FacturaScripts) use
 `-php84`, which gets PHP fixes sooner than the 3.23.x line.
@@ -27,7 +29,7 @@ When Alpine announces new patch releases:
 
 1. For each maintenance branch, bump both `FROM ${ARCH}alpine:X.Y.Z` lines in `Dockerfile`
    (builder stage + runtime stage) and commit as `chore: bump Alpine to X.Y.Z`.
-   `main` floats on `alpine:3.24`, so it needs no Dockerfile edit — just tag it.
+   `main` floats on `alpine:3.25`, so it needs no Dockerfile edit — just tag it.
 2. Push branches, then annotated tags on each branch head.
 3. Create a **GitHub Release** for every tag (`gh release create <tag> --title <tag> --notes ...`).
    Use `--latest` only for the mainline (`main`) release; maintenance releases need
@@ -35,13 +37,14 @@ When Alpine announces new patch releases:
 
 ## PHP security release
 
-1. Wait until Alpine 3.24 ships the fixed packages (`docker run --rm alpine:3.24 sh -c
+1. Wait until Alpine 3.25 ships the fixed packages (`docker run --rm alpine:3.25 sh -c
    'apk update -q && apk policy php85 php83'`).
 2. Bump `min` for each line in the `build.yml` matrix to the fixed versions. The build fails
    while Alpine still serves an older PHP, and the new value busts the cached apk layers (a plain
    rebuild would reuse them and ship the old PHP).
-3. Merge, then tag `main` as a rebuild (`3.24.3-1`) and publish its GitHub Release with `--latest`.
-4. Check: `docker run --rm --entrypoint php erseco/alpine-php-webserver:3.24-php83 -v`.
+3. Merge, then tag `main` as a rebuild (`3.25.0-1`) and publish its GitHub Release with `--latest`.
+4. Check: `docker run --rm --entrypoint php erseco/alpine-php-webserver:3.25-php83 -v`.
+   Repeat on `3.24.x` (rebuild tag `3.24.4-N`, `--latest=false`) so its `-php83`/`-php84` get the fix too.
 
 ## CI: what actually publishes images
 
@@ -64,8 +67,15 @@ and re-fire CI with `gh release edit <tag> --draft` followed by `gh release edit
 - PHP 8.5 has **no `php85-opcache`** package (OPcache is in core); `json` and `zlib` also ship
   in the `php85` core package. FPM binary is `php-fpm85`, config tree `/etc/php85/`.
 - `MAINTAINED_MINORS` (in `build.yml` and `.github/scripts/update-readme.sh`) controls how many
-  minors the README lists. Currently 5.
+  minors the README lists: the CI value in `build.yml` wins (currently 4); the script default is 5.
 - No AI attribution in commits, PRs, or files.
+
+## New Alpine minor (e.g. 3.25 → 3.26)
+
+1. Branch `3.25.x` from `main`, pin both `FROM` lines to the exact patch, push it.
+2. On `main`, move both `FROM` lines to the new minor; update badges, `docs/faq.md`, `docs/index.md`,
+   `docs/php.md`, this file and `MAINTAINED_MINORS` (one per Alpine minor still supported upstream).
+3. Merge, tag `main` as `3.26.0`, release with `--latest`.
 
 ## Releasing several tags at once
 
