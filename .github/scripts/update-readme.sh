@@ -31,27 +31,31 @@ SEL=$(echo "$BEST" | tail -n "$MAINTAINED_MINORS" | awk '{ lines[NR]=$0 } END { 
 
 [ -n "$SEL" ] || { echo "No minors selected" >&2; exit 0; }
 
-# 4) Build the block
-BLOCK=""
-first=1
+# 4) Build the block: one table row per image (unsuffixed + each -phpNN variant)
+php_of() { echo "$1" | sed -E 's/^([0-9])([0-9])$/\1.\2/'; }
 
-echo "$SEL" | while read -r minor full; do
-  url="https://github.com/${REPO}/blob/${full}/Dockerfile"
-  # Derive the PHP version shipped by this tag from its own Dockerfile: the
-  # PHP_SUFFIX default (85 -> 8.5) or, on older branches, the first php8X package.
-  dockerfile=$(git show "${full}:Dockerfile" 2>/dev/null)
-  php_ver=$(echo "$dockerfile" | sed -nE 's/^ARG PHP_SUFFIX=([0-9])([0-9])$/\1.\2/p' | head -1)
-  [ -n "$php_ver" ] || php_ver=$(echo "$dockerfile" | grep -oE 'php8[0-9]' | head -1 | sed -E 's/^php([0-9])([0-9])$/\1.\2/')
-  if [ -n "$php_ver" ]; then php_note=" — PHP ${php_ver}"; else php_note=""; fi
-  if [ "$first" -eq 1 ]; then
-    # newest minor → include all aliases: latest, 3, minor, full
-    echo "- \`latest\`, \`3\`, \`$minor\`, \`$full\` ([Dockerfile](${url}))${php_note}"
+{
+  echo "| Tags | Alpine | PHP | Dockerfile |"
+  echo "|------|--------|-----|------------|"
+  first=1
+  echo "$SEL" | while read -r minor full; do
+    url="https://github.com/${REPO}/blob/${full}/Dockerfile"
+    # PHP shipped by this tag, from its own Dockerfile: the PHP_SUFFIX default
+    # (85 -> 8.5) or, on older branches, the first php8X package.
+    dockerfile=$(git show "${full}:Dockerfile" 2>/dev/null)
+    php=$(echo "$dockerfile" | sed -nE 's/^ARG PHP_SUFFIX=([0-9]{2})$/\1/p' | head -1)
+    [ -n "$php" ] || php=$(echo "$dockerfile" | grep -oE 'php8[0-9]' | head -1 | sed 's/php//')
+    if [ "$first" -eq 1 ]; then aliases="\`latest\`, \`3\`, "; else aliases=""; fi
+    echo "| ${aliases}\`${minor}\`, \`${full}\` | ${minor} | $(php_of "$php") | [link](${url}) |"
+    # -phpNN variants built by this tag's CI matrix (newest minor also gets latest-phpNN)
+    git show "${full}:.github/workflows/build.yml" 2>/dev/null \
+      | sed -nE "s/^ *suffix: '-php([0-9]{2})'$/\1/p" | sort -r | while read -r v; do
+        if [ "$first" -eq 1 ]; then va="\`latest-php${v}\`, "; else va=""; fi
+        echo "| ${va}\`${minor}-php${v}\`, \`${full}-php${v}\` | ${minor} | $(php_of "$v") | [link](${url}) |"
+      done
     first=0
-  else
-    # older minors → only minor and full
-    echo "- \`${minor}\`, \`${full}\` ([Dockerfile](${url}))${php_note}"
-  fi
-done > supported-tags.tmp
+  done
+} > supported-tags.tmp
 
 
 # 5) Replace the block in README

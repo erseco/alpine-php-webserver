@@ -100,14 +100,12 @@ Current `main` is on Alpine 3.25, Nginx 1.30, PHP 8.5. Older Alpine versions are
 |-----|--------|-----|
 | `3.25`, `latest` | 3.25 | 8.5 |
 | `3.24` | 3.24 | 8.5 |
-| `3.23` | 3.23 | 8.4 |
-| `3.22` | 3.22 | 8.4 |
 | `3.25-php84` | 3.25 | 8.4 |
 | `3.25-php83` | 3.25 | 8.3 |
 | `3.24-php84` | 3.24 | 8.4 |
 | `3.24-php83` | 3.24 | 8.3 |
 
-`3.21` (Alpine 3.21, PHP 8.4) is end-of-life and no longer updated: use `3.25-php84` instead.
+`3.23`, `3.22` and `3.21` (Alpine 3.23–3.21, PHP 8.4) are end-of-life and no longer updated: use `3.25-php84` instead.
 `3.20` (Alpine 3.20, PHP 8.3) is end-of-life and no longer updated: use `3.25-php83` instead.
 
 Pick the one that matches your stability vs. freshness preference.

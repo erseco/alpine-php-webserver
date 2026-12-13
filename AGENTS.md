@@ -8,8 +8,8 @@ Guide for agents maintaining this repo. Keep it short; update it when the proces
 |----------|----------------------------|-----|
 | `main`   | `alpine:3.25` (floating minor — mainline) | 8.5 (`php85`) |
 | `3.24.x` | exact patch, e.g. `alpine:3.24.4` | 8.5 (`php85`), plus `-php83`/`-php84` variants |
-| `3.23.x` | exact patch, e.g. `alpine:3.23.6` | 8.4 (`php84`) |
-| `3.22.x` | exact patch | 8.4 |
+| `3.23.x` | exact patch | 8.4 (`php84`), EOL since 2026-12: no longer built or listed in the README |
+| `3.22.x` | exact patch | 8.4, EOL since 2026-12: no longer built or listed in the README |
 | `3.21.x` | exact patch | 8.4, EOL: no longer built or listed in the README |
 | `3.20.x` | exact patch | 8.3 (`php83`), EOL: no longer built or listed in the README |
 
@@ -19,6 +19,11 @@ building the same three variants, so `3.24-php83`/`3.24-php84` stay maintained).
 (the 3.20.x branch, PHP 8.3) is EOL and gets no PHP fixes, so images that need 8.3 (alpine-moodle
 for Moodle 4.5–5.2) use `-php83`. Images that need 8.4 (Moodle 5.3, Omeka S, FacturaScripts) use
 `-php84`, which gets PHP fixes sooner than the 3.23.x line.
+
+**Support policy:** PHP lives in Alpine `community/`, which only gets updates until the next
+Alpine release. So only the newest Alpine line (`main`) gets PHP security fixes; the previous line
+is kept for one more month after a new Alpine minor, then goes EOL. EOL lines move to the
+"End-of-life tags" table in `README.md` and `docs/faq.md`, and `MAINTAINED_MINORS` stays at 2.
 
 Git tag = the Alpine patch the image was built from (`3.23.7`, `3.24.3`, …). Rebuilds of the
 same Alpine patch use a `-N` suffix (`3.23.4-1`).
@@ -67,14 +72,14 @@ and re-fire CI with `gh release edit <tag> --draft` followed by `gh release edit
 - PHP 8.5 has **no `php85-opcache`** package (OPcache is in core); `json` and `zlib` also ship
   in the `php85` core package. FPM binary is `php-fpm85`, config tree `/etc/php85/`.
 - `MAINTAINED_MINORS` (in `build.yml` and `.github/scripts/update-readme.sh`) controls how many
-  minors the README lists: the CI value in `build.yml` wins (currently 4); the script default is 5.
+  minors the README lists: the CI value in `build.yml` wins (currently 2); the script default is 5.
 - No AI attribution in commits, PRs, or files.
 
 ## New Alpine minor (e.g. 3.25 → 3.26)
 
 1. Branch `3.25.x` from `main`, pin both `FROM` lines to the exact patch, push it.
 2. On `main`, move both `FROM` lines to the new minor; update badges, `docs/faq.md`, `docs/index.md`,
-   `docs/php.md`, this file and `MAINTAINED_MINORS` (one per Alpine minor still supported upstream).
+   `docs/php.md`, this file and the EOL tables in `README.md`/`docs/faq.md`.
 3. Merge, tag `main` as `3.26.0`, release with `--latest`.
 
 ## Releasing several tags at once
