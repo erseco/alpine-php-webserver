@@ -40,18 +40,31 @@ services:
     restart: unless-stopped
 ```
 
-## Supported tags and respective Dockerfile links
+## Supported tags
 
 <!-- supported-tags:start -->
-- `latest`, `3`, `3.25`, `3.25.0` ([Dockerfile](https://github.com/erseco/alpine-php-webserver/blob/3.25.0/Dockerfile)) — PHP 8.5
-- `3.24`, `3.24.4-4` ([Dockerfile](https://github.com/erseco/alpine-php-webserver/blob/3.24.4-4/Dockerfile)) — PHP 8.5
-- `3.23`, `3.23.8-2` ([Dockerfile](https://github.com/erseco/alpine-php-webserver/blob/3.23.8-2/Dockerfile)) — PHP 8.4
-- `3.22`, `3.22.8-2` ([Dockerfile](https://github.com/erseco/alpine-php-webserver/blob/3.22.8-2/Dockerfile)) — PHP 8.4
+| Tags | Alpine | PHP | Dockerfile |
+|------|--------|-----|------------|
+| `latest`, `3`, `3.25`, `3.25.0` | 3.25 | 8.5 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.25.0/Dockerfile) |
+| `latest-php84`, `3.25-php84`, `3.25.0-php84` | 3.25 | 8.4 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.25.0/Dockerfile) |
+| `latest-php83`, `3.25-php83`, `3.25.0-php83` | 3.25 | 8.3 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.25.0/Dockerfile) |
+| `3.24`, `3.24.4-4` | 3.24 | 8.5 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.24.4-4/Dockerfile) |
+| `3.24-php84`, `3.24.4-4-php84` | 3.24 | 8.4 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.24.4-4/Dockerfile) |
+| `3.24-php83`, `3.24.4-4-php83` | 3.24 | 8.3 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.24.4-4/Dockerfile) |
 <!-- supported-tags:end -->
 
-PHP 8.4 and 8.3 builds of the 3.25 line: `latest-php84`, `3.25-php84` and `latest-php83`, `3.25-php83` (`3.24-php84` and `3.24-php83` remain available on the 3.24 line).
+Only the newest Alpine line gets PHP security fixes: Alpine ships PHP in `community/`, which is supported only until the next Alpine release. `3.24` is kept until 2027-01-31; after that, move to the `3.25` tags.
 
-> **Note**: `3.21` (Alpine 3.21, PHP 8.4) and `3.20` (Alpine 3.20, PHP 8.3) are end-of-life and no longer updated. Use `3.25-php84` for PHP 8.4 or `3.25-php83` for PHP 8.3.
+### End-of-life tags
+
+These tags still exist but are no longer updated, and their PHP has known vulnerabilities.
+
+| Tag | Alpine | PHP | Use instead |
+|-----|--------|-----|-------------|
+| `3.23` | 3.23 | 8.4 | `3.25-php84` |
+| `3.22` | 3.22 | 8.4 | `3.25-php84` |
+| `3.21` | 3.21 | 8.4 | `3.25-php84` |
+| `3.20` | 3.20 | 8.3 | `3.25-php83` |
 
 > **Note**: The `main` branch ([Dockerfile](https://github.com/erseco/alpine-php-webserver/blob/main/Dockerfile)) is automatically pushed with the tag **`beta`**. Use this tag for testing purposes before stable releases are published.
 
