@@ -45,9 +45,9 @@ services:
 <!-- supported-tags:start -->
 | Tags | Alpine | PHP | Dockerfile |
 |------|--------|-----|------------|
-| `latest`, `3`, `3.25`, `3.25.1` | 3.25 | 8.5 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.25.1/Dockerfile) |
-| `latest-php84`, `3.25-php84`, `3.25.1-php84` | 3.25 | 8.4 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.25.1/Dockerfile) |
-| `latest-php83`, `3.25-php83`, `3.25.1-php83` | 3.25 | 8.3 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.25.1/Dockerfile) |
+| `latest`, `3`, `3.25`, `3.25.1-1` | 3.25 | 8.5 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.25.1-1/Dockerfile) |
+| `latest-php84`, `3.25-php84`, `3.25.1-1-php84` | 3.25 | 8.4 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.25.1-1/Dockerfile) |
+| `latest-php83`, `3.25-php83`, `3.25.1-1-php83` | 3.25 | 8.3 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.25.1-1/Dockerfile) |
 | `3.24`, `3.24.4-4` | 3.24 | 8.5 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.24.4-4/Dockerfile) |
 | `3.24-php84`, `3.24.4-4-php84` | 3.24 | 8.4 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.24.4-4/Dockerfile) |
 | `3.24-php83`, `3.24.4-4-php83` | 3.24 | 8.3 | [link](https://github.com/erseco/alpine-php-webserver/blob/3.24.4-4/Dockerfile) |
