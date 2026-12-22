@@ -65,7 +65,11 @@ SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
 # Note: PHP 8.5 bundles OPcache into core, so there is no separate php85-opcache
 # package; json and zlib are likewise provided by the php85 core package.
 # Only 8.4 and older need the php*-opcache package.
+# `apk add` leaves the packages that ship in the alpine image (busybox, openssl, musl...)
+# as they are, so upgrade them first: a rebuild then gets their security fixes too.
+# hadolint ignore=DL3017
 RUN case "$PHP_SUFFIX" in 8[0-4]) opcache="php${PHP_SUFFIX}-opcache" ;; *) opcache="" ;; esac \
+    && apk --no-cache upgrade \
     && apk --no-cache add $opcache \
         "php${PHP_SUFFIX}" \
         "php${PHP_SUFFIX}-ctype" \
